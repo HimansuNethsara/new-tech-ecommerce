@@ -13,7 +13,7 @@
   <strong>Trendy Tech</strong> is a full-stack PHP/MySQL e-commerce marketplace for technology products. It features robust buyer, seller, and administrator workflows, complete with real-time cart management, PayHere checkout, and dynamic sales analytics.
 </p>
 
-> *Note: This project was built to explore procedural PHP, complex relational database design, and payment gateway integration.*
+> *Note: This was one of my earlier full-stack projects, built to explore procedural PHP, complex relational database design, and payment gateway integration. It served as a strong foundation before moving to enterprise frameworks.*
 
 ---
 
@@ -51,14 +51,30 @@ The application relies heavily on AJAX-driven PHP endpoints to handle shopping c
 | **Email** | PHPMailer (SMTP) |
 | **Payments** | PayHere JavaScript SDK |
 
+## 📸 System Showcase
+
+| Storefront Home | Product Details |
+| :---: | :---: |
+| <img src="assets/home-page.png" alt="Home"> | <img src="assets/single-product-view-page.png" alt="Product"> |
+
+| Shopping Cart | Admin Dashboard |
+| :---: | :---: |
+| <img src="assets/shopping-cart-page.png" alt="Cart"> | <img src="assets/admin-user-page.png" alt="Admin"> |
+
 ## 🗄️ Database Schema
 
-The application uses a complex MySQL database (`final_p`) with over 20 interconnected tables. Key domains include:
+The application uses a complex MySQL database (`final_p`) with over 20 interconnected tables. 
 
-- **Users & Auth:** `users`, `admin`, `user_type`, `gender`, `users_has_address`
-- **Location:** `province` → `district` → `city`
-- **Product Catalog:** `product`, `product_img`, `category`, `brand`, `model`, `color`, `condition`
-- **Operations:** `cart`, `watchlist`, `recent`, `invoice`
+The schema is divided into four main domains:
+1. **User Management:** `users`, `user_type`, `admin`, `users_has_address`
+2. **Location:** `province`, `district`, `city`
+3. **Product Catalog:** `product`, `category`, `brand`, `model`, `color`, `condition`, `product_img`
+4. **E-Commerce Operations:** `cart`, `watchlist`, `recent`, `invoice`
+
+**Entity-Relationship Diagram:**
+<p align="center">
+  <img src="assets/er-diagram.png" width="900" alt="ER Diagram">
+</p>
 
 ## 🏗️ System Architecture
 
