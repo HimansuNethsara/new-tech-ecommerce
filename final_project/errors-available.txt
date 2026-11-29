@@ -1,0 +1,23 @@
+
+color add in add new product
+
+
+advanced search view and image errors
+
+
+chart in admin
+remove function not working in watchlist(try recoding php)
+
+
+
+NOTE##################
+
+PAYHERE GATEWAY SANDBOX
+EMAIL : himansunethsara18@gmail.com
+PW : Final_project1
+
+
+
+
+
+
