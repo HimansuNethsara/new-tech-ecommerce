@@ -83,8 +83,8 @@ The system follows a **traditional server-rendered PHP monolith** with AJAX endp
 
 1. **Presentation Layer:** PHP files combine HTML/CSS and JavaScript. jQuery handles dynamic UI updates (like dropdown selections for brand/model).
 2. **Process Endpoints:** Small PHP scripts (e.g., `payNowProcess.php`, cart update scripts) receive `$_POST` or `$_GET` requests.
-3. **Data Access:** A centralized database helper class (`Database::search()`, `Database::iud()`) executes raw SQL queries against MySQL. *(Note: This is a centralized helper, not a fully separated layered data-access architecture).*
-4. **Payment Integration:** The browser initializes the PayHere JS SDK, while a server-side PHP script generates the secure payment hash using the merchant secret. 
+3. **Data Access:** A centralized database helper class (`Database::search()`, `Database::iud()`) executes raw SQL queries against MySQL. 
+4. **Payment Integration:** The browser initializes the PayHere JS SDK, while a server-side PHP script (`payNowProcess.php`) generates the secure payment hash using the merchant secret. 
 
 ---
 
@@ -106,9 +106,9 @@ The system follows a **traditional server-rendered PHP monolith** with AJAX endp
 
 ### 3. Configuration
 1. Open the project folder in your code editor.
-2. **Database:** Update credentials in `connection.php`.
-3. **Email:** Update SMTP (Gmail) credentials in the mailer configuration files.
-4. **Payments:** Update PayHere merchant ID and secret in `payNowProcess.php`.
+2. **Database:** Update credentials in `final_project/connection.php`.
+3. **Email:** Update SMTP (Gmail) credentials directly inside the mailer process files (e.g., `adminVerificationProcess.php`, `forgotPasswordProcess.php`).
+4. **Payments:** Update PayHere merchant ID and secret in `final_project/payNowProcess.php`. Note that the current code uses placeholder merchant credentials and does not yet implement server-side payment notification verification.
 
 ### 4. Running the Project
 1. Move the project folder to your local server's web root (e.g., `htdocs` for XAMPP).
@@ -122,6 +122,7 @@ The system follows a **traditional server-rendered PHP monolith** with AJAX endp
 - [ ] **Security:** Implement `password_hash()` and `password_verify()` instead of storing plaintext passwords.
 - [ ] **Security:** Replace string-concatenated SQL with PDO Prepared Statements to prevent SQL injection.
 - [ ] **Security:** Replace plaintext "remember-me" cookies with signed, expiring session tokens.
+- [ ] **Security:** Strengthen the admin email verification flow so that the verification code is explicitly tied to the specific admin email session (currently only checks the code globally).
 - [ ] **Architecture:** Implement CSRF tokens and centralized authorization middleware.
 - [ ] **Features:** Complete the server-side invoice generation (currently a static mockup).
 - [ ] **Features:** Implement robust server-side verification of the PayHere payment notification to confirm successful transactions.
